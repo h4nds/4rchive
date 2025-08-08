@@ -47,9 +47,9 @@ class WelcomeConfig:
     subtitle: str = "Beautiful, fast, and accessible archive management"
     
     # Personal branding
-    author_name: str = "Your Name"
-    version: str = "1.0.0"
-    website: str = "https://github.com/yourusername/4rchive"
+    author_name: str = "Ray Wretch"
+    version: str = "1.0.1"
+    website: str = "https://github.com/h4nds/4rchive"
     
     # Color scheme
     primary_color: str = "cyan"
@@ -71,7 +71,7 @@ class WelcomeConfig:
                 "default": self.ascii_art,
                 "minimal": """
     ╔══════════════════════════════════════════════════════════════╗
-    ║                    🎒 4rchive v1.0.0                        ║
+    ║                     4rchive v1.0.1                        ║
     ║              Modern Unarchiver for Everyone                 ║
     ╚══════════════════════════════════════════════════════════════╝
                 """,
@@ -87,7 +87,7 @@ class WelcomeConfig:
                 """,
                 "simple": """
     ╭──────────────────────────────────────────────────────────────╮
-    │                    🎒 4rchive                               │
+    │                    - 4rchive -                              │
     │              Modern Unarchiver                               │
     ╰──────────────────────────────────────────────────────────────╯
                 """,
