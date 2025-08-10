@@ -2,6 +2,7 @@
 
 # 4rchive Publishing Script
 # This script helps you publish 4rchive to various Git platforms
+# and push changes to existing repositories
 
 set -e
 
@@ -26,15 +27,88 @@ echo "📋 Current repository status:"
 git status --porcelain
 echo ""
 
+# Check if remote already exists
+if git remote get-url origin > /dev/null 2>&1; then
+    echo "🔗 Remote 'origin' already exists:"
+    git remote get-url origin
+    echo ""
+    echo "🎯 Available actions:"
+    echo "1. Push changes to existing remote"
+    echo "2. Set up new remote (will replace existing)"
+    echo "3. Change remote URL"
+    echo ""
+    read -p "Choose action (1-3): " action_choice
+    
+    case $action_choice in
+        1)
+            echo ""
+            echo "📤 Pushing changes to existing remote..."
+            echo "Note: You may be prompted for credentials."
+            echo ""
+            
+            # Commit any pending changes
+            if ! git diff-index --quiet HEAD --; then
+                echo "📝 Committing pending changes..."
+                git add .
+                git commit -m "Update 4rchive - $(date '+%Y-%m-%d %H:%M')"
+            fi
+            
+            if git push origin main; then
+                echo ""
+                echo "🎉 Success! Changes pushed to remote."
+                echo "🔗 Repository: $(git remote get-url origin)"
+            else
+                echo ""
+                echo "❌ Push failed. Please check:"
+                echo "1. Repository exists and you have write access"
+                echo "2. Your credentials are correct"
+                echo "3. No conflicts with remote changes"
+                echo ""
+                echo "💡 Try manually: git push origin main"
+            fi
+            exit 0
+            ;;
+        2)
+            echo ""
+            echo "⚠️ This will replace the existing remote."
+            read -p "Continue? (y/N): " confirm
+            if [[ $confirm != [yY] ]]; then
+                echo "❌ Cancelled."
+                exit 1
+            fi
+            git remote remove origin
+            ;;
+        3)
+            echo ""
+            read -p "Enter new remote URL: " new_url
+            git remote set-url origin "$new_url"
+            echo "✅ Remote URL updated to: $new_url"
+            echo ""
+            echo "📤 Pushing changes..."
+            if git push origin main; then
+                echo "🎉 Success! Changes pushed."
+            else
+                echo "❌ Push failed. Try: git push origin main"
+            fi
+            exit 0
+            ;;
+        *)
+            echo "❌ Invalid choice. Exiting."
+            exit 1
+            ;;
+    esac
+fi
+
 echo "🎯 Publishing Options:"
 echo "1. GitHub (recommended)"
 echo "2. GitLab"
 echo "3. Bitbucket"
 echo "4. Codeberg"
 echo "5. Custom remote"
+echo "6. Quick push (if remote already configured)"
 echo ""
 
-read -p "Choose an option (1-5): " choice
+read -p "Choose an option (1-6): " choice
 
 case $choice in
     1)
@@ -108,10 +182,46 @@ case $choice in
         echo "✅ Custom remote added!"
         ;;
         
-    *)
-        echo "❌ Invalid option. Exiting."
-        exit 1
-        ;;
+             6)
+             echo ""
+             echo "📤 Quick push to existing remote..."
+             
+             # Check if remote exists
+             if ! git remote get-url origin > /dev/null 2>&1; then
+                 echo "❌ No remote 'origin' configured."
+                 echo "Please set up a remote first using options 1-5."
+                 exit 1
+             fi
+             
+             echo "🔗 Remote: $(git remote get-url origin)"
+             echo ""
+             
+             # Commit any pending changes
+             if ! git diff-index --quiet HEAD --; then
+                 echo "📝 Committing pending changes..."
+                 git add .
+                 git commit -m "Update 4rchive - $(date '+%Y-%m-%d %H:%M')"
+             fi
+             
+             if git push origin main; then
+                 echo ""
+                 echo "🎉 Success! Changes pushed to remote."
+                 echo "🔗 Repository: $(git remote get-url origin)"
+             else
+                 echo ""
+                 echo "❌ Push failed. Please check:"
+                 echo "1. Repository exists and you have write access"
+                 echo "2. Your credentials are correct"
+                 echo "3. No conflicts with remote changes"
+                 echo ""
+                 echo "💡 Try manually: git push origin main"
+             fi
+             exit 0
+             ;;
+         *)
+             echo "❌ Invalid option. Exiting."
+             exit 1
+             ;;
 esac
 
 echo ""
