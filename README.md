@@ -2,17 +2,17 @@
 
 A beautiful, lightweight, and accessible unarchiver for modern systems. 4rchive combines the power of 7zip with a stunning terminal interface and intuitive GUI, making archive management both powerful and pleasant.
 
-## ✨ Features
+##  Features
 
-- **🎨 Beautiful Terminal UI**: Rich text formatting, progress bars, and intuitive navigation
-- **🖥️ Modern GUI**: Clean, accessible interface for desktop users
-- **📦 Multi-format Support**: Extract from ZIP, RAR, 7Z, TAR, GZ, BZ2, and more
-- **⚡ Lightweight**: Minimal resource usage compared to bloated alternatives
-- **🔧 Cross-platform**: Works on Linux, macOS, and Windows
-- **♿ Accessible**: Designed with accessibility in mind
-- **🚀 Fast**: Optimized extraction algorithms
+- ** Beautiful Terminal UI**: Rich text formatting, progress bars, and intuitive navigation
+- ** Modern GUI**: Clean, accessible interface for desktop users
+- ** Multi-format Support**: Extract from ZIP, RAR, 7Z, TAR, GZ, BZ2, and more
+- ** Lightweight**: Minimal resource usage compared to bloated alternatives
+- ** Cross-platform**: Works on Linux, macOS, and Windows
+- ** Accessible**: Designed with accessibility in mind
+- ** Fast**: Optimized extraction algorithms
 
-## 🚀 Quick Start
+## ^ Quick Start
 
 ### Installation
 
@@ -47,7 +47,7 @@ python main.py create output.zip file1.txt file2.txt
 python main.py --gui
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 4rchive/
@@ -62,7 +62,7 @@ python main.py --gui
 └── main.py             # Main entry point
 ```
 
-## 🛠️ Development
+##  Development
 
 ### Dependencies
 
@@ -79,14 +79,10 @@ python main.py --gui
 python -m pytest tests/
 ```
 
-## 📄 License
+##  License
 
 MIT License - see LICENSE file for details.
 
-## 🤝 Contributing
 
-Contributions are welcome! Please read CONTRIBUTING.md for guidelines.
 
----
-
-Made with ❤️ for a better archiving experience
+Please read CONTRIBUTING.md for guidelines.
